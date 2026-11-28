@@ -1,0 +1,279 @@
+/* ============================================================
+   One Piece Games — THÈME COMMUN
+   ------------------------------------------------------------
+   Source de vérité : OnePieceGames/theme.css
+   Ce fichier est copié à l'identique dans chaque repo de jeu.
+   Ne JAMAIS le modifier jeu par jeu : on modifie la source puis
+   on recopie partout (voir CLAUDE.md § Design system).
+
+   Chaque jeu ne surcharge que --accent / --accent-ink /
+   --accent-text, dans son propre style.css.
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  /* Palette commune — identique partout */
+  --bg:    #0a0e1a;   /* fond de page */
+  --bg2:   #111827;   /* surfaces / cartes */
+  --gold:  #f5c842;   /* or de la marque (footer, hub) */
+  --red:   #e63946;   /* rouge de la marque (badge YouTube) */
+  --text:  #f0e9d2;   /* texte principal */
+  --muted: #8b9ab0;   /* texte secondaire */
+
+  /* Accent du jeu — surchargé dans style.css de chaque jeu */
+  --accent:      #f5c842;  /* remplissages, bordures, glow */
+  --accent-ink:  #0a0e1a;  /* texte posé SUR --accent */
+  --accent-text: #f5c842;  /* --accent en version lisible en texte sur --bg */
+
+  --radius:     16px;
+  --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+/* L'attribut hidden doit toujours gagner : sans !important, n'importe quelle
+   règle auteur posant display (ex. .ecran { display: flex }) écrase le
+   display:none de la feuille du navigateur, et hidden=true ne fait rien.
+   NB : la classe .hidden n'est PAS définie ici — certains jeux l'utilisent
+   pour un fondu (opacity) et pas pour un display:none. */
+[hidden] { display: none !important; }
+
+/* ===== Vagues décoratives (haut + bas de page) ===== */
+.waves-top {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 60px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 60'%3E%3Cpath d='M0 30 Q150 0 300 30 Q450 60 600 30 Q750 0 900 30 Q1050 60 1200 30 L1200 0 L0 0Z' fill='%23162032' opacity='.6'/%3E%3C/svg%3E") repeat-x bottom;
+  background-size: 600px 40px;
+  animation: wave 8s linear infinite;
+  pointer-events: none;
+}
+
+.waves-bottom {
+  width: 100%;
+  height: 60px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 60'%3E%3Cpath d='M0 30 Q150 60 300 30 Q450 0 600 30 Q750 60 900 30 Q1050 0 1200 30 L1200 60 L0 60Z' fill='%23162032' opacity='.5'/%3E%3C/svg%3E") repeat-x top;
+  background-size: 600px 40px;
+  animation: wave 10s linear infinite reverse;
+  pointer-events: none;
+}
+
+@keyframes wave {
+  from { background-position-x: 0; }
+  to   { background-position-x: 600px; }
+}
+
+/* ===== En-tête ===== */
+header {
+  text-align: center;
+  padding: 48px 24px 36px;
+  background: linear-gradient(180deg, #162032 0%, transparent 100%);
+  position: relative;
+}
+
+.header-inner { max-width: 700px; margin: 0 auto; }
+
+/* Emoji flottant du jeu (optionnel) */
+.game-icon {
+  font-size: 72px;
+  display: block;
+  line-height: 1;
+  margin-bottom: 16px;
+  animation: float 3s ease-in-out infinite;
+  filter: drop-shadow(0 0 24px color-mix(in srgb, var(--accent) 50%, transparent));
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+
+h1 {
+  font-size: clamp(2.2rem, 6vw, 3.6rem);
+  font-weight: 900;
+  letter-spacing: -0.5px;
+  line-height: 1.1;
+  text-shadow: 0 2px 20px rgba(0,0,0,0.6);
+}
+
+h1 span { color: var(--accent-text); }
+
+.subtitle {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+/* Lien retour vers le hub — présent dans TOUS les jeux */
+.back-btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 8px 18px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 999px;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.88rem;
+  transition: background var(--transition), color var(--transition);
+}
+
+.back-btn:hover {
+  background: rgba(255,255,255,0.14);
+  color: var(--text);
+}
+
+/* ===== Zone de jeu ===== */
+main {
+  flex: 1;
+  width: 100%;
+  padding: 24px 24px 64px;
+}
+
+/* ===== Carte ===== */
+.card {
+  background: var(--bg2);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius);
+  box-shadow:
+    0 24px 60px rgba(0,0,0,0.5),
+    0 0 40px color-mix(in srgb, var(--accent) 8%, transparent);
+}
+
+/* ===== Étiquette / badge ===== */
+.badge {
+  display: inline-block;
+  background: rgba(0,0,0,0.35);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  color: var(--accent-text);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+
+/* ===== Boutons =====
+   Toutes les pastilles sont des capsules (border-radius: 999px).
+   .btn-primary = action principale   (accent plein)
+   .btn-outline = action secondaire   (contour accent)
+   .btn-ghost   = action tertiaire    (surface discrète)
+   .btn-skip    = lien souligné discret
+   ============================================================ */
+.btn-primary,
+.btn-outline,
+.btn-ghost {
+  padding: 14px 32px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: filter var(--transition), background var(--transition),
+              color var(--transition), transform var(--transition);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: none;
+  box-shadow: 0 4px 20px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.btn-primary:hover  { filter: brightness(1.15); transform: translateY(-2px); }
+.btn-primary:active { filter: brightness(0.95); transform: translateY(0); }
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--accent);
+  color: var(--accent-text);
+}
+.btn-outline:hover  { background: var(--accent); color: var(--accent-ink); transform: translateY(-2px); }
+.btn-outline:active { transform: translateY(0); }
+
+.btn-ghost {
+  padding: 12px 24px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.btn-ghost:hover  { background: rgba(255,255,255,0.14); color: var(--text); transform: translateY(-1px); }
+.btn-ghost:active { transform: translateY(0); }
+
+/* appearance:none neutralise le rendu natif iOS du <button> */
+.btn-skip {
+  -webkit-appearance: none;
+  appearance: none;
+  background: none;
+  border: none;
+  padding: 2px 6px;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: rgba(139, 154, 176, 0.4);
+  text-underline-offset: 3px;
+  transition: color var(--transition), text-decoration-color var(--transition);
+}
+.btn-skip:hover { color: var(--accent-text); text-decoration-color: var(--accent-text); }
+
+.btn-primary:focus-visible,
+.btn-outline:focus-visible,
+.btn-ghost:focus-visible,
+.btn-skip:focus-visible,
+.back-btn:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 3px;
+}
+
+.btn-primary:disabled,
+.btn-outline:disabled,
+.btn-ghost:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  transform: none;
+  filter: none;
+}
+
+/* ===== Pied de page ===== */
+footer {
+  text-align: center;
+  padding: 24px;
+  color: var(--muted);
+  font-size: 0.88rem;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+footer strong { color: var(--gold); }
+footer em { color: var(--text); font-style: normal; }
+
+/* ===== Responsive ===== */
+@media (max-width: 480px) {
+  header { padding: 36px 16px 28px; }
+  .game-icon { font-size: 56px; }
+  main { padding: 20px 16px 48px; }
+}
+
+/* Respect de prefers-reduced-motion : on coupe les boucles décoratives */
+@media (prefers-reduced-motion: reduce) {
+  .waves-top, .waves-bottom, .game-icon { animation: none; }
+  html { scroll-behavior: auto; }
+}

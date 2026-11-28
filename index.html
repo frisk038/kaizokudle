@@ -3,28 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Kaizokudle</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="index.css">
+    <title>Kaizokudle — Guess the One Piece character</title>
+    <meta name="description" content="The pirate Wordle! Guess the One Piece character in 6 tries.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗺️</text></svg>">
+    <link rel="stylesheet" href="theme.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <header class="site-header">
-        <div class="header-skull">☠️</div>
-        <h1 class="site-title">KAIZOKUDLE</h1>
-        <div class="header-skull">☠️</div>
-        <p class="site-subtitle">Guess the One Piece character</p>
+    <div class="waves-top"></div>
+
+    <header>
+        <div class="header-inner">
+            <div class="game-icon">🗺️</div>
+            <h1>Kaizoku<span>dle</span></h1>
+            <p class="subtitle">Guess the One Piece character in 6 tries.</p>
+            <a class="back-btn" href="https://frisk038.github.io/OnePieceGames/">← Tous les jeux</a>
+        </div>
     </header>
 
-    <main class="main-content">
+    <main>
 
         <div id="notification-area"></div>
 
         <div class="search-wrapper">
             <div class="search-box">
-                <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
                 </svg>
                 <input type="text" id="character-input" placeholder="Search a character…" autocomplete="off" autocorrect="off" spellcheck="false">
@@ -47,7 +51,7 @@
             <table id="guesses-table">
                 <thead>
                     <tr id="table-header">
-                        <th class="col-name">Name</th>
+                        <th>Name</th>
                         <th>Sex</th>
                         <th>Side</th>
                         <th>Fruit</th>
@@ -63,7 +67,13 @@
 
     </main>
 
+    <footer>
+        <p>⚓ Fait avec passion par <strong>frisk038</strong> — <em>Je serai le Roi des Pirates !</em></p>
+        <p class="version">v0.13</p>
+    </footer>
+
+    <div class="waves-bottom"></div>
+
     <script src="index.js"></script>
-    <footer class="site-footer">v0.13</footer>
 </body>
 </html>
