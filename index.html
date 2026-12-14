@@ -22,6 +22,27 @@
 
     <main>
 
+        <!-- Admin panel — visible only when ?admin=1 is in the URL -->
+        <div id="admin-panel" class="admin-panel hidden">
+            <div class="admin-header">
+                <span class="admin-badge">🔧 Mode Admin</span>
+                <span class="admin-hint">Choisir le personnage cible</span>
+            </div>
+            <div class="admin-search-wrapper">
+                <div class="search-box">
+                    <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                    <input type="text" id="admin-input" placeholder="Rechercher un personnage…" autocomplete="off" autocorrect="off" spellcheck="false">
+                </div>
+                <div id="admin-autocomplete" class="autocomplete-items"></div>
+            </div>
+            <div id="admin-selected" class="admin-selected hidden">
+                <span id="admin-selected-name"></span>
+                <button id="admin-start-btn" class="btn-primary">Lancer la partie →</button>
+            </div>
+        </div>
+
         <div id="notification-area"></div>
 
         <div class="search-wrapper">
@@ -67,7 +88,7 @@
 
     <footer>
         <p>⚓ Fait avec passion par <strong>frisk038</strong> — <em>Je serai le Roi des Pirates !</em></p>
-        <p class="version">v0.13</p>
+        <p class="version" id="version-label">v0.13</p>
     </footer>
 
     <div class="waves-bottom"></div>

@@ -4,6 +4,8 @@ let targetCharacter = null;
 let guessCount = 0;
 let gameOver = false;
 
+const IS_ADMIN = new URLSearchParams(window.location.search).get('admin') === '1';
+
 const ARCS = [
     { name: 'Romance Dawn',        start: 1,    end: 7    },
     { name: 'Orange Town',         start: 8,    end: 21   },
@@ -56,6 +58,17 @@ const guessesMeta    = document.getElementById('guesses-meta');
 const notifArea      = document.getElementById('notification-area');
 const pips           = document.querySelectorAll('.pip');
 
+// ── Admin panel elements ──
+const adminPanel       = document.getElementById('admin-panel');
+const adminInput       = document.getElementById('admin-input');
+const adminAutoEl      = document.getElementById('admin-autocomplete');
+const adminSelected    = document.getElementById('admin-selected');
+const adminSelectedName= document.getElementById('admin-selected-name');
+const adminStartBtn    = document.getElementById('admin-start-btn');
+const versionLabel     = document.getElementById('version-label');
+
+let adminChosenCharacter = null;
+
 async function init() {
     try {
         const [filteredRes, allRes] = await Promise.all([
@@ -65,12 +78,71 @@ async function init() {
         const allTargets = await filteredRes.json();
         allCharacters = await allRes.json();
         characters = allTargets.filter(c => (c.celebrity_score ?? 0) >= 6);
-        targetCharacter = characters[Math.floor(Math.random() * characters.length)];
-        console.log("Target:", targetCharacter.name);
+
+        if (IS_ADMIN) {
+            // Admin mode: show panel, let user pick the target
+            adminPanel.classList.remove('hidden');
+            inputEl.disabled = true;
+            versionLabel.textContent += ' 🔧';
+            // Don't set targetCharacter yet — wait for admin selection
+        } else {
+            targetCharacter = characters[Math.floor(Math.random() * characters.length)];
+            console.log("Target:", targetCharacter.name);
+        }
     } catch (err) {
         console.error("Failed to load characters", err);
     }
 }
+
+// ── Admin autocomplete ──
+adminInput.addEventListener('input', function () {
+    const val = this.value.trim();
+    adminAutoEl.innerHTML = '';
+    if (!val) return;
+
+    // Search in the full targets list (celebrity_score >= 6)
+    const filtered = characters.filter(char => {
+        const nameMatch    = char.name    && char.name.toLowerCase().includes(val.toLowerCase());
+        const epithetMatch = char.epithet && char.epithet.toLowerCase().includes(val.toLowerCase());
+        return nameMatch || epithetMatch;
+    }).slice(0, 10);
+
+    filtered.forEach(char => {
+        const item = document.createElement('div');
+        item.className = 'autocomplete-item';
+
+        const nameEl = document.createElement('span');
+        nameEl.className = 'item-name';
+        nameEl.textContent = char.name;
+        item.appendChild(nameEl);
+
+        if (char.epithet) {
+            const epEl = document.createElement('span');
+            epEl.className = 'item-epithet';
+            epEl.textContent = `"${char.epithet}"`;
+            item.appendChild(epEl);
+        }
+
+        item.addEventListener('click', () => {
+            adminChosenCharacter = char;
+            adminInput.value = '';
+            adminAutoEl.innerHTML = '';
+            adminSelectedName.textContent = `🎯 ${char.name}${char.epithet ? ` — "${char.epithet}"` : ''}`;
+            adminSelected.classList.remove('hidden');
+        });
+
+        adminAutoEl.appendChild(item);
+    });
+});
+
+adminStartBtn.addEventListener('click', () => {
+    if (!adminChosenCharacter) return;
+    targetCharacter = adminChosenCharacter;
+    console.log("Admin target:", targetCharacter.name);
+    adminPanel.classList.add('hidden');
+    inputEl.disabled = false;
+    inputEl.focus();
+});
 
 inputEl.addEventListener('input', function () {
     const val = this.value.trim();
@@ -115,6 +187,7 @@ function closeAllLists() {
 
 document.addEventListener('click', e => {
     if (e.target !== inputEl) closeAllLists();
+    if (e.target !== adminInput) adminAutoEl.innerHTML = '';
 });
 
 function formatBounty(b) {
