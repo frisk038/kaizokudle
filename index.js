@@ -309,7 +309,7 @@ function makeGuess(char) {
     ];
 
     cols.forEach(td => tr.appendChild(td));
-    tableBody.insertBefore(tr, tableBody.firstChild);
+    tableBody.appendChild(tr);
 
     if (char.name === targetCharacter.name) {
         gameOver = true;
