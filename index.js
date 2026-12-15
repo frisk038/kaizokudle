@@ -77,17 +77,20 @@ async function init() {
         ]);
         const allTargets = await filteredRes.json();
         allCharacters = await allRes.json();
-        // Characters from alternative works (novels, SBS columns, etc.) excluded from the draw.
+        // Characters from alternative works (novels, SBS columns, etc.) excluded from the random draw.
         // Masked Deuce is blacklisted manually — he references Chapter 552 but is a novel character.
+        // In admin mode, the full pool (score >= 6, no exclusions) is used instead.
         const ALT_WORK_BLACKLIST = ['Masked Deuce'];
-        characters = allTargets.filter(c => {
-            if ((c.celebrity_score ?? 0) < 6) return false;
-            if (ALT_WORK_BLACKLIST.includes(c.name)) return false;
-            const arc = c.first_appearance_arc ?? '';
-            if (/novel/i.test(arc)) return false;
-            if (/^SBS/i.test(arc)) return false;
-            return true;
-        });
+        const allEligible = allTargets.filter(c => (c.celebrity_score ?? 0) >= 6);
+        characters = IS_ADMIN
+            ? allEligible
+            : allEligible.filter(c => {
+                if (ALT_WORK_BLACKLIST.includes(c.name)) return false;
+                const arc = c.first_appearance_arc ?? '';
+                if (/novel/i.test(arc)) return false;
+                if (/^SBS/i.test(arc)) return false;
+                return true;
+            });
 
         if (IS_ADMIN) {
             // Admin mode: show panel, let user pick the target
